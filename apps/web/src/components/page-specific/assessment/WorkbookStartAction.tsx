@@ -24,7 +24,7 @@ export function WorkbookStartAction({
   draftName: string;
   onError: (error: StepError | null) => void;
 }) {
-  const navigate = useNavigate({ from: "/" });
+  const navigate = useNavigate({ from: "/toolkit" });
   const upload = useImportWorkbook();
   const applyWorkbook = useProjectStore((state) => state.applyWorkbook);
   const [pending, setPending] = useState<ImportData | null>(null);

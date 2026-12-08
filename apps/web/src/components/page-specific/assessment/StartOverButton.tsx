@@ -11,7 +11,7 @@ import { useProjectStore } from "@/store/project.store";
  * the first step. Hidden while there is nothing to clear.
  */
 export function StartOverButton({ disabled = false }: { disabled?: boolean }) {
-  const navigate = useNavigate({ from: "/" });
+  const navigate = useNavigate({ from: "/toolkit" });
   const hasData = useProjectStore(
     (state) => state.answered.length > 0 || state.results !== null,
   );

@@ -18,18 +18,20 @@ vi.mock("@/services/scales.service", () => ({ getScales: vi.fn() }));
 
 const store = () => useProjectStore.getState();
 
-/** The `/` route with a real router on a memory history, as in the app. */
+/** The `/toolkit` route with a real router on a memory history, as in the app. */
 function renderFlow(step: string) {
   const rootRoute = createRootRoute();
-  const indexRoute = createRoute({
+  const toolkitRoute = createRoute({
     getParentRoute: () => rootRoute,
-    path: "/",
+    path: "/toolkit",
     validateSearch: flowSearchSchema,
     component: FlowShell,
   });
-  const history = createMemoryHistory({ initialEntries: [`/?step=${step}`] });
+  const history = createMemoryHistory({
+    initialEntries: [`/toolkit?step=${step}`],
+  });
   const router = createRouter({
-    routeTree: rootRoute.addChildren([indexRoute]),
+    routeTree: rootRoute.addChildren([toolkitRoute]),
     history,
   });
   const queryClient = new QueryClient({
@@ -56,7 +58,7 @@ describe("flow history", () => {
     store().markAnswered("project");
     const history = renderFlow("project");
     expect((await heading()).textContent).toBe("What is this project called?");
-    act(() => history.push("/?step=decision-makers"));
+    act(() => history.push("/toolkit?step=decision-makers"));
     await waitFor(async () =>
       expect((await heading()).textContent).toBe(
         "Who are the decision-makers?",

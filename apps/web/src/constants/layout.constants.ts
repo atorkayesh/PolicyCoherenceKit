@@ -14,6 +14,7 @@ export const FOOTER_LINKS: readonly { label: string; href: string }[] = [
 
 export const PAGE_TITLES = {
   HOME: "Policy Coherence Kit",
+  TOOLKIT: "Toolkit · Policy Coherence Kit",
   STATUS: "Status · Policy Coherence Kit",
 } as const;
 

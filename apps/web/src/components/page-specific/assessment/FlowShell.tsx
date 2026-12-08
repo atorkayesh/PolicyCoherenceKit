@@ -21,7 +21,7 @@ import {
   questionSteps,
 } from "@/utils/flow.utils";
 
-/** The `/` page: loads the scales, then runs the one-question-per-step flow. */
+/** The `/toolkit` page: loads the scales, then runs the one-question-per-step flow. */
 export function FlowShell() {
   const scales = useScales();
 
@@ -62,9 +62,9 @@ function markStepAnswered(step: StepId) {
  * step whose earlier steps are not answered redirects to the first unanswered one.
  */
 function Flow({ scales }: { scales: ScalesData }) {
-  const { step: requested } = useSearch({ from: "/" });
+  const { step: requested } = useSearch({ from: "/toolkit" });
   useRefreshNotice(requested);
-  const navigate = useNavigate({ from: "/" });
+  const navigate = useNavigate({ from: "/toolkit" });
   const { steps, answered, hasResults } = useFlowSteps();
   const canOpen = (step: StepId) =>
     canOpenStep(step, steps, answered, hasResults);
@@ -73,7 +73,7 @@ function Flow({ scales }: { scales: ScalesData }) {
   if (!step || !canOpen(step)) {
     return (
       <Navigate
-        to="/"
+        to="/toolkit"
         search={{ step: firstUnansweredStep(steps, answered) }}
         replace
       />

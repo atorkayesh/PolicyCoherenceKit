@@ -1,10 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { FlowShell } from "@/components/page-specific/assessment/FlowShell";
-import { PAGE_TITLES } from "@/constants/layout.constants";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { flowSearchSchema } from "@/interfaces/project.interface";
+import { redirectFlowLinkToToolkit } from "@/utils/toolkit-redirect.utils";
 
+/** `/` sends every visitor to the toolkit; old `/?step=…` links keep their step. */
 export const Route = createFileRoute("/")({
   validateSearch: flowSearchSchema,
-  head: () => ({ meta: [{ title: PAGE_TITLES.HOME }] }),
-  component: FlowShell,
+  beforeLoad: redirectFlowLinkToToolkit,
+  component: () => <Navigate to="/toolkit" replace />,
 });

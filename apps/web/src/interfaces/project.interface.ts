@@ -36,10 +36,12 @@ export interface StepProps {
   isLast: boolean;
 }
 
-/** Search params of `/`: the open step; anything invalid is dropped (the guard then redirects). */
+/** Search params of `/toolkit`: the open step; anything invalid is dropped (the guard then redirects). */
 export const flowSearchSchema = z.object({
   step: z.string().optional().catch(undefined),
 });
+
+export type FlowSearch = z.infer<typeof flowSearchSchema>;
 
 /** One row of a name list draft: `id` is the committed item it edits, null for a new row. */
 export interface DraftRow {
