@@ -21,5 +21,14 @@ export const PAGE_TITLES = {
 export const NOT_FOUND_TEXT = {
   TITLE: "Page not found",
   BODY: "This page does not exist.",
-  LINK: "Go to the assessment",
+  LINK: "Go to the home page",
+} as const;
+
+/** The toolkit page (the assessment flow). */
+export const TOOLKIT_PATH = "/toolkit";
+
+/** Header on the landing page: in-page section links and the toolkit button. */
+export const HEADER_TEXT = {
+  NAV_LABEL: "Sections",
+  OPEN_TOOLKIT: "Open the toolkit",
 } as const;

@@ -1,16 +1,42 @@
 import { render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AppHeader } from "@/components/general/AppHeader";
+
+const location = { pathname: "/" };
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ to, children }: { to: string; children: ReactNode }) => (
     <a href={to}>{children}</a>
   ),
+  useLocation: ({ select }: { select: (l: typeof location) => unknown }) =>
+    select(location),
 }));
 
 describe("AppHeader", () => {
-  it("links home with the app name and no tagline or navigation", () => {
+  beforeEach(() => {
+    location.pathname = "/";
+  });
+
+  it("on the landing page shows the section links and the toolkit button", () => {
+    render(<AppHeader />);
+
+    expect(screen.getByRole("navigation")).toBeTruthy();
+    const hrefs = screen
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href"));
+    expect(hrefs).toEqual([
+      "/",
+      "#why-it-matters",
+      "#how-it-works",
+      "#faq",
+      "/toolkit",
+    ]);
+    expect(screen.getByRole("link", { name: "Open the toolkit" })).toBeTruthy();
+  });
+
+  it("on the toolkit only links home with the app name", () => {
+    location.pathname = "/toolkit";
     render(<AppHeader />);
 
     const links = screen.getAllByRole("link");

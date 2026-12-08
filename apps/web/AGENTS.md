@@ -11,9 +11,12 @@
 - Versions are pinned by `pnpm-lock.yaml`; do not upgrade as a side effect.
 
 ## File organisation
-- `src/routes/` (`__root.tsx`, `index.tsx` = the flow, `status.tsx`), `components/ui` (shadcn, copied),
+- `src/routes/` (`__root.tsx`, `index.tsx` = the landing page, `toolkit.tsx` = the flow, `status.tsx`;
+  `/?step=…` redirects to `/toolkit`), `components/ui` (shadcn, copied),
   `components/general` (layout, `InlineError`, `DownloadButton`, `SectionCard`, `charts/`),
-  `components/page-specific/assessment` (flow, steps, results), `components/page-specific/status`.
+  `components/page-specific/assessment` (flow, steps, results), `components/page-specific/landing`
+  (landing page; texts and the illustrative preview in `constants/landing.constants.ts`),
+  `components/page-specific/status`.
 - `constants/` holds only UI text the API does not provide (titles, help, labels, file names, column
   headers, tooltips) and token maps. `interfaces/` are Zod schemas of the API contract. `services/` call
   one endpoint each; `hooks/` wrap them in TanStack Query; `utils/` are pure helpers; `store/` is the

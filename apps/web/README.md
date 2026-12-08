@@ -4,9 +4,11 @@ TanStack Start frontend for Policy Coherence Kit. It replaces the Tkinter deskto
 reference, read-only) with a web app; every number, label, limit and validation result comes from the
 API in `apps/api`.
 
-The home page (`/`) asks one question per screen (Typeform style): project name (or start from an Excel
-workbook), decision-makers, policies, an optional Excel import, one rating matrix per decision-maker,
-a review, the aggregation method, then weights, the median choice or tie resolution where they apply.
+The home page (`/`) is a landing page (hero with an illustrative preview, "Why it matters", "How it
+works", FAQ). The toolkit (`/toolkit`; old `/?step=…` links redirect there) asks one question per
+screen (Typeform style): project name (or start from an Excel workbook), decision-makers, policies, an
+optional Excel import, one rating matrix per decision-maker, a review, the aggregation method, then
+weights, the median choice or tie resolution where they apply.
 Results open full width with seven tabs (Results Insights, Aggregated, Coherence Scores, Range of
 Influence, PCA, Network Analysis, AI Interpretation) and an export bar. The PCA scatter and the network
 graph are drawn in the browser with Apache ECharts from the API's chart data. Browser Back/Forward move
