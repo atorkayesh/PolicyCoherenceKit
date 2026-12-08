@@ -274,5 +274,7 @@
   }
   html {
     @apply font-sans;
+    /* Reserve the scrollbar's space on every page so the centred layout does not shift between them. */
+    scrollbar-gutter: stable;
   }
 }

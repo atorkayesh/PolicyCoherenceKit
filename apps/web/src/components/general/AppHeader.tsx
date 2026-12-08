@@ -12,13 +12,14 @@ import { cn } from "@/lib/utils";
 
 /**
  * Top bar on every page: the legacy waypoints badge (app.py:404-477) and the app name, linking home.
- * The landing page adds its section links and the button into the toolkit.
+ * The landing page adds its section links and the button into the toolkit. The logo link is as tall
+ * as that button and the button wraps below it on narrow screens, so the logo never moves between pages.
  */
 export function AppHeader() {
   const isLanding = useLocation({ select: (l) => l.pathname === "/" });
   return (
-    <header className="flex w-full items-center justify-between gap-4 px-4 pt-5 sm:px-6">
-      <Link to="/" className="flex min-w-0 items-center gap-2.5">
+    <header className="flex w-full flex-wrap items-center justify-between gap-4 px-4 pt-5 sm:px-6">
+      <Link to="/" className="flex h-10 min-w-0 items-center gap-2.5">
         <span
           aria-hidden="true"
           className="flex size-8 shrink-0 items-center justify-center rounded-md bg-[#1f2937] text-[#f5f7fa]"
