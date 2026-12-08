@@ -1,5 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowRightIcon, WaypointsIcon } from "lucide-react";
+import { SectionLink } from "@/components/general/SectionLink";
 import { buttonVariants } from "@/components/ui/button";
 import { LANDING_NAV } from "@/constants/landing.constants";
 import {
@@ -41,9 +42,12 @@ function LandingNav() {
         <ul className="flex items-center gap-6 text-sm text-foreground/80">
           {LANDING_NAV.map((item) => (
             <li key={item.id}>
-              <a href={`#${item.id}`} className="hover:text-foreground">
+              <SectionLink
+                sectionId={item.id}
+                className="hover:text-foreground"
+              >
                 {item.label}
-              </a>
+              </SectionLink>
             </li>
           ))}
         </ul>

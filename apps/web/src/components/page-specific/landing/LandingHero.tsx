@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowDownIcon, ArrowRightIcon } from "lucide-react";
 import { Fragment } from "react";
+import { SectionLink } from "@/components/general/SectionLink";
 import { PreviewCard } from "@/components/page-specific/landing/PreviewCard";
 import { buttonVariants } from "@/components/ui/button";
 import { HERO_TEXT, LANDING_SECTIONS } from "@/constants/landing.constants";
@@ -30,8 +31,8 @@ export function LandingHero() {
             {HERO_TEXT.PRIMARY}
             <ArrowRightIcon data-icon="inline-end" />
           </Link>
-          <a
-            href={`#${LANDING_SECTIONS.HOW}`}
+          <SectionLink
+            sectionId={LANDING_SECTIONS.HOW}
             className={cn(
               buttonVariants({ variant: "outline" }),
               "h-11 px-5 font-semibold",
@@ -39,7 +40,7 @@ export function LandingHero() {
           >
             {HERO_TEXT.SECONDARY}
             <ArrowDownIcon data-icon="inline-end" />
-          </a>
+          </SectionLink>
         </div>
         <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
           {HERO_TEXT.META.map((item, index) => (
